@@ -1,0 +1,442 @@
+# MyGadget
+
+**Sales Gadget Ramah dan Tepercaya**
+
+MyGadget adalah katalog produk digital untuk membantu calon pembeli menemukan
+informasi HP, iPhone, dan laptop dari beberapa toko dalam satu website. Proyek ini
+dibuat untuk memenuhi tugas mata kuliah pemrograman web.
+
+Fitur utama yang dapat langsung dicoba tanpa login adalah **katalog produk**, lengkap
+dengan pencarian, filter kategori, halaman detail, spesifikasi, informasi toko, dan
+tombol WhatsApp ke sales.
+
+---
+
+## Daftar Isi
+
+- [Fitur](#fitur)
+- [Teknologi](#teknologi)
+- [Tampilan Aplikasi](#tampilan-aplikasi)
+- [Struktur Folder Penting](#struktur-folder-penting)
+- [Persyaratan](#persyaratan)
+- [Instalasi dan Cara Menjalankan](#instalasi-dan-cara-menjalankan)
+- [Akun Admin Demo](#akun-admin-demo)
+- [Konfigurasi Identitas dan WhatsApp](#konfigurasi-identitas-dan-whatsapp)
+- [Cara Kerja Fitur Utama](#cara-kerja-fitur-utama)
+- [Data Contoh](#data-contoh)
+- [Pengujian](#pengujian)
+- [Catatan Penggunaan AI](#catatan-penggunaan-ai)
+- [Pemecahan Masalah](#pemecahan-masalah)
+- [Tujuan Akademik](#tujuan-akademik)
+
+---
+
+## Fitur
+
+### Untuk pengunjung (tanpa login)
+
+- **Beranda** dengan hero, kategori produk, produk pilihan, keunggulan, dan ajakan melihat katalog.
+- **Katalog produk** berisi foto, nama, merek, harga, kategori, dan status stok.
+- **Pencarian produk** berdasarkan nama atau merek.
+- **Filter kategori**: Semua Produk, Smartphone Android, iPhone, dan Laptop.
+- **Pencarian + filter dapat digabungkan** dan tetap tersimpan saat berpindah halaman.
+- **Halaman detail produk** dengan foto, harga, kategori, merek, deskripsi, spesifikasi
+  terstruktur, informasi toko, dan produk lain di kategori yang sama.
+- **Tombol WhatsApp** pada setiap produk, berisi pesan otomatis nama produk dan harganya.
+- **Halaman Tentang Kami** dan **Kontak**.
+- **Tampilan responsif** untuk laptop, tablet, dan smartphone, termasuk menu navigasi mobile.
+
+### Untuk pemilik/admin (login diperlukan)
+
+- Login khusus admin (pengunjung tidak perlu membuat akun).
+- Melihat daftar produk, mencari, dan memantau stok.
+- Menambah produk beserta foto, spesifikasi dinamis, dan status unggulan.
+- Mengedit produk, termasuk mengganti foto.
+- Menghapus produk dengan konfirmasi.
+- Perubahan langsung tampil di katalog publik.
+
+---
+
+## Teknologi
+
+| Bagian | Teknologi |
+|---|---|
+| Bahasa | PHP 8.2+ |
+| Framework | Laravel 12 |
+| Database | MySQL 8 (dapat dijalankan lewat Laragon) |
+| Tampilan | Blade, HTML, CSS khusus, JavaScript (vanilla) |
+| Font | Poppins & Inter (Google Fonts, dengan fallback sistem) |
+| Pengujian | PHPUnit melalui `php artisan test` |
+
+Tampilan tidak memakai framework CSS atau proses build Vite. Cukup jalankan
+`php artisan serve`, tanpa `npm install` dan tanpa `npm run build`.
+
+---
+
+## Tampilan Aplikasi
+
+Screenshot diambil dari aplikasi yang berjalan dengan data contoh
+(lihat folder [`docs/screenshots`](docs/screenshots)).
+
+### Beranda
+
+![Beranda MyGadget](docs/screenshots/01-beranda.png)
+
+### Katalog dan filter
+
+| Katalog lengkap | Pencarian "iphone" |
+|---|---|
+| ![Katalog](docs/screenshots/02-katalog.png) | ![Pencarian iPhone](docs/screenshots/03-pencarian-iphone.png) |
+
+| Filter kategori Laptop | Detail produk |
+|---|---|
+| ![Filter laptop](docs/screenshots/04-filter-laptop.png) | ![Detail produk](docs/screenshots/05-detail-produk.png) |
+
+### Halaman pendukung
+
+| Tentang Kami | Kontak |
+|---|---|
+| ![Tentang Kami](docs/screenshots/06-tentang-kami.png) | ![Kontak](docs/screenshots/07-kontak.png) |
+
+### Panel admin
+
+| Login admin | Kelola produk |
+|---|---|
+| ![Login admin](docs/screenshots/08-login-admin.png) | ![Kelola produk](docs/screenshots/09-kelola-produk.png) |
+
+| Tambah produk | Tampilan smartphone |
+|---|---|
+| ![Tambah produk](docs/screenshots/10-tambah-produk.png) | ![Katalog di smartphone](docs/screenshots/11-katalog-smartphone.png) |
+
+| Login di smartphone | Menu navigasi mobile |
+|---|---|
+| ![Login smartphone](docs/screenshots/12-login-smartphone.png) | ![Menu mobile](docs/screenshots/13-menu-smartphone.png) |
+
+---
+
+## Struktur Folder Penting
+
+```text
+mygadget/
+├── app/
+│   ├── Http/Controllers/
+│   │   ├── HomeController.php          # Beranda
+│   │   ├── CatalogController.php       # Katalog + pencarian + filter + detail
+│   │   ├── PageController.php          # Tentang & Kontak
+│   │   ├── Auth/LoginController.php    # Login admin
+│   │   └── Admin/ProductController.php # CRUD produk
+│   ├── Models/Product.php              # Model + scope pencarian/filter
+│   └── Support/WhatsApp.php            # Pembuat tautan WhatsApp
+├── config/mygadget.php                 # Identitas & nomor WhatsApp
+├── database/
+│   ├── migrations/...create_products_table.php
+│   └── seeders/
+│       ├── DatabaseSeeder.php          # Akun admin + data contoh
+│       └── ProductSeeder.php           # 6 produk contoh
+├── public/
+│   ├── css/mygadget.css                # Seluruh desain aplikasi
+│   ├── js/mygadget.js                  # Menu mobile, pratinjau foto, baris spesifikasi
+│   └── images/
+│       ├── hero-gadgets.jpg
+│       ├── products/                   # Foto contoh (jangan dihapus)
+│       └── uploads/                    # Foto hasil unggahan admin
+├── resources/views/
+│   ├── layouts/                        # Layout publik, admin, dan login
+│   ├── partials/                       # Navbar, footer, kartu produk, pagination
+│   ├── home.blade.php
+│   ├── catalog/index.blade.php
+│   ├── catalog/show.blade.php
+│   ├── pages/                          # Tentang & Kontak
+│   ├── admin/products/                 # Daftar + form produk
+│   └── auth/login.blade.php
+├── routes/web.php                      # Semua rute publik dan admin
+├── tests/Feature/                      # Pengujian katalog dan admin
+└── docs/screenshots/                   # Bukti screenshot fitur
+```
+
+---
+
+## Persyaratan
+
+- PHP 8.2 atau lebih baru dengan ekstensi `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`.
+- Composer 2.
+- MySQL 8 (Laragon sudah menyediakannya).
+- Browser modern (Chrome, Edge, Firefox).
+
+Aplikasi diuji pada Windows 11 dengan Laragon (PHP 8.3, MySQL 8.4) dan Laravel 12.
+
+---
+
+## Instalasi dan Cara Menjalankan
+
+### 1. Siapkan kode
+
+Letakkan folder proyek di `C:\laragon\www\mygadget`, lalu buka terminal di folder tersebut.
+
+```bash
+composer install
+```
+
+### 2. Buat file konfigurasi
+
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+Di Windows, `cp` dapat diganti dengan perintah Git Bash atau menyalin file `.env.example`
+menjadi `.env` lewat File Explorer.
+
+### 3. Buat database
+
+Buka phpMyAdmin Laragon atau jalankan:
+
+```sql
+CREATE DATABASE mygadget_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+### 4. Atur koneksi database di `.env`
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=mygadget_db
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Sesuaikan `DB_PASSWORD` dengan password MySQL di komputer masing-masing.
+**Jangan mengunggah file `.env` ke GitHub.**
+
+### 5. Migrasi dan isi data contoh
+
+```bash
+php artisan migrate --seed
+```
+
+Perintah ini membuat tabel `products`, akun admin demo, dan 6 produk contoh.
+Untuk mengulang dari awal (data lama dihapus):
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+### 6. Jalankan aplikasi
+
+```bash
+php artisan serve
+```
+
+Buka **http://127.0.0.1:8000** (atau `http://localhost:8000`).
+
+Alternatif dengan Laragon: buat virtual host otomatis/Manual di Laragon dengan document
+root mengarah ke folder `public`, misalnya `http://mygadget.test`.
+
+> Penting: document root harus ke folder `public`, bukan folder utama Laravel.
+
+### 7. (Opsional) Akses dari smartphone
+
+Pastikan ponsel dan komputer berada di jaringan yang sama, jalankan:
+
+```bash
+php artisan serve --host=0.0.0.0 --port=8000
+```
+
+Lalu buka `http://IP-KOMPUTER:8000` dari browser ponsel.
+
+---
+
+## Akun Admin Demo
+
+| | |
+|---|---|
+| URL | `/admin/login` (atau klik **Masuk Admin** di footer) |
+| Email | `admin@mygadget.test` |
+| Password | `password` |
+
+Akun ini dibuat oleh `DatabaseSeeder`. Untuk menggantinya, ubah nilai pada
+`database/seeders/DatabaseSeeder.php`, lalu jalankan `php artisan migrate:fresh --seed`,
+atau ganti password langsung melalui database dengan hash bcrypt baru.
+
+Panel admin hanya untuk pemilik aplikasi. Pengunjung **tidak perlu login** untuk
+melihat katalog, mencari produk, membuka detail, maupun menghubungi sales.
+
+---
+
+## Konfigurasi Identitas dan WhatsApp
+
+Semua identitas aplikasi diatur di `.env` dan dibaca melalui `config/mygadget.php`:
+
+```env
+MYGADGET_WHATSAPP=6281234567890
+MYGADGET_EMAIL=halo@mygadget.test
+MYGADGET_INSTAGRAM=mygadget.id
+MYGADGET_STORE="MyGadget Official Store"
+MYGADGET_STORE_CITY="Jakarta Selatan"
+MYGADGET_HOURS="Senin - Sabtu, 09.00 - 20.00 WIB"
+```
+
+- Nomor WhatsApp ditulis dengan kode negara tanpa `+` (contoh `6281234567890`).
+  Awalan `0` otomatis diubah menjadi `62` oleh `app/Support/WhatsApp.php`.
+- Nomor, email, Instagram, dan lokasi di atas adalah **contoh/placeholder**, bukan data pribadi.
+- Setelah mengubah `.env`, bersihkan cache konfigurasi bila pernah menjalankannya:
+
+```bash
+php artisan config:clear
+```
+
+Tombol WhatsApp pada halaman detail otomatis mengirim pesan berisi nama produk dan
+harganya, sehingga sales langsung tahu produk yang ditanyakan.
+
+---
+
+## Cara Kerja Fitur Utama
+
+### Pencarian
+
+`Product::scopeSearch()` menambahkan kondisi `LIKE` pada kolom `name` dan `brand`.
+Parameter diambil dari query string `?q=...` pada `CatalogController@index`.
+
+### Filter kategori
+
+`Product::scopeOfCategory()` hanya menerapkan filter bila nilai `kategori` termasuk
+`android`, `iphone`, atau `laptop`. Nilai lain diabaikan sehingga katalog tetap tampil.
+
+### Detail produk
+
+Rute `/katalog/{product}` memakai route model binding dan kolom `slug`, sehingga
+contohnya `/katalog/iphone-13-128gb`. Spesifikasi disimpan sebagai JSON pada kolom
+`specs` dan ditampilkan berurutan sebagai daftar label–nilai.
+
+### WhatsApp
+
+`App\Support\WhatsApp` menyusun URL `https://wa.me/<nomor>?text=<pesan>`.
+Tombol produk memakai `Product::whatsappUrl()`; tombol umum memakai
+`WhatsApp::generalLink()`.
+
+### Admin
+
+Rute `/admin/*` dilindungi middleware `auth`. Pengunjung yang belum login diarahkan
+ke `/admin/login` (diatur di `bootstrap/app.php`). Foto unggahan disimpan di
+`public/images/uploads`, sedangkan foto contoh berada di `public/images/products`
+agar tidak ikut terhapus saat produk dihapus.
+
+---
+
+## Data Contoh
+
+| Produk | Kategori | Merek | Harga |
+|---|---|---|---|
+| iPhone 15 Pro Max 256GB | iPhone | Apple | Rp 21.499.000 |
+| iPhone 13 128GB | iPhone | Apple | Rp 8.999.000 |
+| Samsung Galaxy S24 Ultra 512GB | Smartphone Android | Samsung | Rp 20.999.000 |
+| Xiaomi 14 256GB | Smartphone Android | Xiaomi | Rp 10.999.000 |
+| MacBook Air 13" M3 256GB | Laptop | Apple | Rp 16.499.000 |
+| Lenovo LOQ 15 RTX 4050 | Laptop | Lenovo | Rp 12.999.000 |
+
+Data berasal dari `database/seeders/ProductSeeder.php` dan mudah diubah. Foto disimpan
+lokal di `public/images/products/` sehingga katalog tetap tampil walau tanpa internet
+(font Google Fonts tetap memerlukan koneksi; bila offline, font fallback sistem dipakai).
+
+---
+
+## Pengujian
+
+```bash
+php artisan test
+```
+
+Hasil terakhir: **18 pengujian lulus (75 assertion)**.
+
+Cakupan pengujian:
+
+- Beranda dan katalog dapat dibuka tanpa login.
+- Semua produk tampil di katalog.
+- Pencarian berdasarkan nama dan merek.
+- Filter kategori dan kombinasi pencarian + filter.
+- Halaman detail menampilkan spesifikasi, toko, dan tautan WhatsApp.
+- Produk yang tidak ada mengembalikan 404.
+- Halaman Tentang dan Kontak dapat dibuka.
+- Pengunjung diarahkan ke login saat membuka panel admin.
+- Login benar/salah.
+- Admin dapat menambah (termasuk spesifikasi + foto), mengubah, dan menghapus produk.
+- Foto contoh tidak terhapus saat produk dihapus.
+
+Pengujian memakai SQLite in-memory (diatur di `phpunit.xml`), jadi tidak mengganggu
+database MySQL yang sedang dipakai.
+
+Untuk membuat ulang screenshot dokumentasi (server harus berjalan di port 8000):
+
+```bash
+node tools/screenshots.mjs
+```
+
+---
+
+## Catatan Penggunaan AI
+
+Saya menggunakan bantuan AI (Freebuff) dalam proses pengembangan aplikasi ini,
+sesuai arahan tugas. Salinan sesi percakapan disertakan sebagai dokumentasi.
+Apabila salinan tersebut memuat password, token, atau kredensial, nilainya ditandai
+`[disembunyikan]`.
+
+Bagian yang perlu dipahami dan siap dijelaskan saat presentasi:
+
+1. Alur rute di `routes/web.php` (publik vs admin).
+2. Cara `CatalogController` mengambil data dengan scope `search` dan `ofCategory`.
+3. Cara kerja pagination `withQueryString()` agar filter tidak hilang.
+4. Relasi sederhana antara tabel `products` dan tampilan Blade.
+5. Middleware `auth` yang melindungi panel admin.
+6. Proses upload foto dan validasi form di `Admin\ProductController`.
+
+---
+
+## Pemecahan Masalah
+
+**Katalog kosong / error database**
+
+- Pastikan MySQL Laragon sudah berjalan.
+- Periksa `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` di `.env`.
+- Jalankan `php artisan migrate:fresh --seed`.
+
+**Halaman tampil tanpa CSS**
+
+- Pastikan membuka lewat `php artisan serve` atau virtual host yang document root-nya
+  folder `public`, bukan membuka file `.blade.php` langsung.
+
+**Foto produk tidak muncul**
+
+- Pastikan folder `public/images/products` ada dan berisi file gambar.
+- Foto hasil unggahan admin tersimpan di `public/images/uploads`.
+
+**Composer menolak instalasi karena security advisory**
+
+Pada sebagian lingkungan dengan database advisory yang lebih baru, semua versi
+framework lama dapat ditandai. Jika ini terjadi saat instalasi:
+
+```bash
+composer config policy.advisories.block false
+composer install
+```
+
+Gunakan hanya untuk kebutuhan pengembangan lokal tugas ini, lalu pertimbangkan
+memperbarui dependensi untuk penggunaan nyata.
+
+**Perubahan `.env` tidak terbaca**
+
+```bash
+php artisan config:clear
+php artisan cache:clear
+```
+
+---
+
+## Tujuan Akademik
+
+Aplikasi ini dibuat sebagai tugas individu mata kuliah pemrograman web.
+Ruang lingkupnya sengaja dibatasi pada katalog produk: tanpa pembayaran online,
+keranjang belanja, marketplace multi-penjual, atau langganan.
+
+Semua nomor kontak, email, dan lokasi pada aplikasi adalah placeholder yang aman
+untuk dipublikasikan dan dapat diganti oleh pemilik melalui file `.env`.
