@@ -170,4 +170,28 @@
             preview.hidden = false;
         });
     }
+
+    /* Pratinjau gambar halaman utama, per form agar tidak saling tertukar */
+    document.querySelectorAll('[data-upload-form]').forEach(function (form) {
+        const input = form.querySelector('[data-upload-input]');
+        const preview = form.querySelector('[data-upload-preview]');
+        const previewImage = form.querySelector('[data-upload-preview-img]');
+
+        if (!input || !preview || !previewImage) {
+            return;
+        }
+
+        input.addEventListener('change', function () {
+            const file = input.files && input.files[0];
+
+            if (!file) {
+                preview.hidden = true;
+                previewImage.removeAttribute('src');
+                return;
+            }
+
+            previewImage.src = URL.createObjectURL(file);
+            preview.hidden = false;
+        });
+    });
 })();

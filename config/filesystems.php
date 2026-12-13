@@ -47,6 +47,20 @@ return [
             'report' => false,
         ],
 
+        /*
+         * Gambar halaman utama (hero, banner, galeri) disimpan langsung di
+         * public/images/homepage. Tujuan: tetap tampil di hosting tanpa
+         * symlink storage:link, misalnya InfinityFree.
+         */
+        'homepage' => [
+            'driver' => 'local',
+            'root' => public_path('images/homepage'),
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/images/homepage',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\HomepageImageController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Auth\LoginController;
@@ -41,6 +42,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::resource('products', AdminProductController::class)->except(['show']);
         Route::resource('categories', AdminCategoryController::class)->except(['show']);
+
+        // Kelola gambar visual halaman utama (bukan foto produk).
+        Route::get('/tampilan', [HomepageImageController::class, 'index'])->name('homepage.index');
+        Route::post('/tampilan/galeri', [HomepageImageController::class, 'store'])->name('homepage.store');
+        Route::put('/tampilan/galeri/{image}', [HomepageImageController::class, 'update'])->name('homepage.update');
+        Route::post('/tampilan/{slot}', [HomepageImageController::class, 'updateSlot'])
+            ->whereIn('slot', array_keys(\App\Models\HomepageImage::SLOTS))
+            ->name('homepage.slot');
+        Route::delete('/tampilan/gambar/{image}', [HomepageImageController::class, 'destroy'])->name('homepage.destroy');
 
         Route::get('/pengaturan', [SettingController::class, 'edit'])->name('settings.edit');
         Route::put('/pengaturan', [SettingController::class, 'update'])->name('settings.update');

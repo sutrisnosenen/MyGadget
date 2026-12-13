@@ -49,9 +49,11 @@
 
             <div class="hero__visual">
                 <div class="hero__image-wrap">
-                    <img src="{{ asset('images/hero-gadgets.jpg') }}"
+                    <img src="{{ $heroImageUrl }}"
                          alt="Koleksi smartphone dan laptop yang tersedia di MyGadget"
-                         class="hero__image">
+                         class="hero__image"
+                         fetchpriority="high"
+                         decoding="async">
                 </div>
 
                 <div class="floating-card floating-card--price">
@@ -71,6 +73,21 @@
             </div>
         </div>
     </section>
+
+    {{-- BANNER PROMOSI (hanya tampil bila admin sudah mengunggah) --}}
+    @if ($bannerImage)
+        <section class="section section--tight">
+            <div class="container">
+                <div class="promo-banner">
+                    <img src="{{ $bannerImage->url() }}"
+                         alt="{{ $bannerImage->title }}"
+                         class="promo-banner__image"
+                         loading="lazy"
+                         decoding="async">
+                </div>
+            </div>
+        </section>
+    @endif
 
     {{-- KATEGORI --}}
     <section class="section section--tight">
@@ -157,6 +174,31 @@
             @endif
         </div>
     </section>
+
+    {{-- GALERI TAMBAHAN DARI ADMIN --}}
+    @if ($galleryImages->isNotEmpty())
+        <section class="section">
+            <div class="container">
+                <div class="section-head section-head--center">
+                    <span class="eyebrow">Galeri MyGadget</span>
+                    <h2>Lihat lebih dekat</h2>
+                    <p>Suasana toko dan koleksi gadget yang tersedia di MyGadget.</p>
+                </div>
+
+                <div class="home-gallery">
+                    @foreach ($galleryImages as $image)
+                        <figure class="home-gallery__item">
+                            <img src="{{ $image->url() }}"
+                                 alt="{{ $image->title }}"
+                                 loading="lazy"
+                                 decoding="async">
+                            <figcaption>{{ $image->title }}</figcaption>
+                        </figure>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+    @endif
 
     {{-- KEUNGGULAN --}}
     <section class="section section--muted">
