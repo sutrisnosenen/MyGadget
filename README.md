@@ -132,13 +132,17 @@ Screenshot diambil dari aplikasi yang berjalan dengan data contoh
 |---|---|
 | ![Login admin](docs/screenshots/08-login-admin.png) | ![Kelola produk](docs/screenshots/09-kelola-produk.png) |
 
-| Tambah produk | Tampilan smartphone |
+| Tambah produk | Kelola tampilan website |
 |---|---|
-| ![Tambah produk](docs/screenshots/10-tambah-produk.png) | ![Katalog di smartphone](docs/screenshots/11-katalog-smartphone.png) |
+| ![Tambah produk](docs/screenshots/10-tambah-produk.png) | ![Kelola tampilan website](docs/screenshots/11-kelola-tampilan.png) |
 
-| Login di smartphone | Menu navigasi mobile |
+| Katalog di smartphone | Login di smartphone |
 |---|---|
-| ![Login smartphone](docs/screenshots/12-login-smartphone.png) | ![Menu mobile](docs/screenshots/13-menu-smartphone.png) |
+| ![Katalog di smartphone](docs/screenshots/12-katalog-smartphone.png) | ![Login smartphone](docs/screenshots/13-login-smartphone.png) |
+
+| Menu navigasi mobile |
+|---|
+| ![Menu mobile](docs/screenshots/14-menu-smartphone.png) |
 
 ---
 

@@ -167,6 +167,9 @@ try {
     await goto(session, `${BASE}/admin/products/create`);
     await shoot(session, '10-tambah-produk.png');
 
+    await goto(session, `${BASE}/admin/tampilan`);
+    await shoot(session, '11-kelola-tampilan.png');
+
     // Tampilan smartphone.
     await session.send('Emulation.setDeviceMetricsOverride', {
         width: 390,
@@ -175,7 +178,7 @@ try {
         mobile: true,
     });
     await goto(session, `${BASE}/katalog`);
-    await shoot(session, '11-katalog-smartphone.png');
+    await shoot(session, '12-katalog-smartphone.png');
 
     // Keluar dulu agar tangkapan layar berikutnya menampilkan halaman login.
     await goto(session, `${BASE}/admin`);
@@ -185,7 +188,7 @@ try {
     await new Promise((r) => setTimeout(r, 1200));
 
     await goto(session, `${BASE}/admin/login`);
-    await shoot(session, '12-login-smartphone.png');
+    await shoot(session, '13-login-smartphone.png');
 
     // Menu navigasi mobile dalam keadaan terbuka.
     await goto(session, `${BASE}/`);
@@ -193,7 +196,7 @@ try {
         expression: "document.querySelector('[data-nav-toggle]').click(); true;",
     });
     await new Promise((r) => setTimeout(r, 500));
-    await shoot(session, '13-menu-smartphone.png', 844);
+    await shoot(session, '14-menu-smartphone.png', 844);
 } finally {
     chrome.kill();
 }
