@@ -3,7 +3,7 @@
 **Sales Gadget Ramah dan Tepercaya**
 
 MyGadget adalah katalog produk digital untuk membantu calon pembeli menemukan
-informasi HP, iPhone, dan laptop dari beberapa toko dalam satu website. Proyek ini
+informasi HP, iPhone, dan laptop yang saya tawarkan dalam satu website. Proyek ini
 dibuat untuk memenuhi tugas mata kuliah pemrograman web.
 
 Fitur utama yang dapat langsung dicoba tanpa login adalah **katalog produk**, lengkap
@@ -12,8 +12,26 @@ dan tombol WhatsApp ke sales.
 
 ---
 
+## Latar Belakang
+
+Ide proyek ini berasal dari pengalaman saya sendiri sebagai sales gadget. Selama ini
+saya belum memiliki katalog digital untuk menampilkan produk yang saya tawarkan.
+Informasi produk, seperti foto, harga, dan spesifikasi, masih tersebar dan harus saya
+jelaskan secara manual kepada calon pembeli satu per satu. Kondisi tersebut membuat
+calon pembeli kesulitan melihat dan membandingkan produk secara praktis, karena mereka
+harus menanyakan ulang informasi yang sama untuk setiap unit yang diminati.
+
+Berangkat dari kondisi tersebut, saya membangun **MyGadget**, yaitu katalog digital yang
+memungkinkan calon pembeli melihat daftar produk, mencari gadget, membaca spesifikasi,
+dan menghubungi saya melalui WhatsApp. Dengan begitu, informasi produk dapat dilihat
+sendiri oleh calon pembeli kapan saja, dan percakapan di WhatsApp dapat langsung
+berfokus pada produk yang sudah mereka pilih.
+
+---
+
 ## Daftar Isi
 
+- [Latar Belakang](#latar-belakang)
 - [Fitur](#fitur)
 - [Teknologi](#teknologi)
 - [Tampilan Aplikasi](#tampilan-aplikasi)
@@ -59,6 +77,10 @@ dan tombol WhatsApp ke sales.
 - Menghapus produk dengan konfirmasi (foto unggahan ikut dihapus).
 - **Kelola kategori**: tambah, ubah nama, dan hapus kategori yang belum dipakai produk.
 - **Pengaturan WhatsApp**: mengganti nomor sales tanpa mengedit kode.
+- **Kelola Tampilan Website**: mengganti gambar hero beranda dan banner promosi,
+  serta menambah, mengganti, dan menghapus gambar tambahan pada galeri beranda.
+  Format yang diterima JPG, JPEG, PNG, dan WebP dengan batas 4 MB, dilengkapi
+  pratinjau sebelum disimpan dan notifikasi berhasil/gagal.
 - Perubahan langsung tampil di katalog publik.
 
 ---
@@ -133,8 +155,11 @@ mygadget/
 │   │   ├── Admin/DashboardController.php # Ringkasan dashboard
 │   │   ├── Admin/CategoryController.php  # CRUD kategori
 │   │   ├── Admin/SettingController.php   # Pengaturan WhatsApp
+│   │   ├── Admin/HomepageImageController.php # Kelola gambar beranda
 │   │   └── Admin/ProductController.php # CRUD produk
-│   ├── Models/Product.php              # Model + scope pencarian/filter
+│   ├── Models/
+│   │   ├── Product.php                 # Model + scope pencarian/filter
+│   │   └── HomepageImage.php           # Gambar hero, banner, dan galeri
 │   └── Support/WhatsApp.php            # Pembuat tautan WhatsApp
 ├── config/mygadget.php                 # Identitas & nomor WhatsApp
 ├── database/
@@ -146,9 +171,10 @@ mygadget/
 │   ├── css/mygadget.css                # Seluruh desain aplikasi
 │   ├── js/mygadget.js                  # Menu mobile, pratinjau foto, baris spesifikasi
 │   └── images/
-│       ├── hero-gadgets.jpg
+│       ├── hero-gadgets.jpg            # Gambar hero bawaan (cadangan)
 │       ├── products/                   # Foto contoh (jangan dihapus)
-│       └── uploads/                    # Foto hasil unggahan admin
+│       ├── homepage/                   # Gambar beranda hasil unggahan admin
+│       └── uploads/                    # Foto produk hasil unggahan admin
 ├── resources/views/
 │   ├── layouts/                        # Layout publik, admin, dan login
 │   ├── partials/                       # Navbar, footer, kartu produk, pagination
@@ -159,6 +185,7 @@ mygadget/
 │   ├── admin/products/                 # Daftar + form produk
 │   ├── admin/categories/               # Daftar + form kategori
 │   ├── admin/settings/                 # Pengaturan WhatsApp sales
+│   ├── admin/homepage/                 # Kelola tampilan website
 │   ├── admin/dashboard.blade.php       # Ringkasan admin
 │   └── auth/login.blade.php
 ├── routes/web.php                      # Semua rute publik dan admin
@@ -227,8 +254,9 @@ Sesuaikan `DB_PASSWORD` dengan password MySQL di komputer masing-masing.
 php artisan migrate --seed
 ```
 
-Perintah ini membuat tabel `products`, `categories`, `settings`, akun admin demo, dan
-6 produk contoh (termasuk dua produk iPhone dengan data kondisi unit).
+Perintah ini membuat tabel `products`, `categories`, `settings`, `homepage_images`,
+akun admin demo, dan 6 produk contoh (termasuk dua produk iPhone dengan data kondisi
+unit).
 Untuk mengulang dari awal (data lama dihapus):
 
 ```bash
@@ -247,6 +275,10 @@ Alternatif dengan Laragon: buat virtual host otomatis/Manual di Laragon dengan d
 root mengarah ke folder `public`, misalnya `http://mygadget.test`.
 
 > Penting: document root harus ke folder `public`, bukan folder utama Laravel.
+
+> Upload gambar beranda memerlukan folder `public/images/homepage` yang dapat ditulis
+> oleh web server. Laravel membuat folder tersebut otomatis saat admin mengunggah
+> gambar pertama.
 
 ### 7. (Opsional) Akses dari smartphone
 
@@ -337,6 +369,17 @@ Nomor diambil dari pengaturan admin, lalu `config('mygadget.whatsapp')` sebagai
 cadangan. Tombol produk memakai `Product::whatsappUrl()`; tombol umum memakai
 `WhatsApp::generalLink()`.
 
+### Gambar beranda
+
+Gambar hero, banner, dan galeri disimpan sebagai data pada tabel `homepage_images`
+dan file-nya di `public/images/homepage` melalui disk `homepage` di
+`config/filesystems.php`. Kolom `slot` diisi `hero` dan `banner` untuk dua gambar
+utama, sedangkan gambar galeri memiliki `slot` kosong dan diurutkan dengan
+`sort_order`. Bila hero belum pernah diunggah, beranda memakai `images/hero-gadgets.jpg`
+sebagai cadangan; banner promosi dan galeri hanya tampil jika ada gambarnya.
+Gambar beranda dikelola terpisah dari foto produk, sehingga mengganti tampilan beranda
+tidak memengaruhi foto pada katalog.
+
 ### Admin
 
 Rute `/admin/*` dilindungi middleware `auth`. Pengunjung yang belum login diarahkan
@@ -374,7 +417,7 @@ lokal di `public/images/products/` sehingga katalog tetap tampil walau tanpa int
 php artisan test
 ```
 
-Hasil terakhir: **28 pengujian lulus (118 assertion)**.
+Hasil terakhir: **38 pengujian lulus (172 assertion)**.
 
 Cakupan pengujian:
 
@@ -394,6 +437,10 @@ Cakupan pengujian:
 - CRUD kategori, termasuk penolakan hapus kategori yang masih dipakai.
 - Pengaturan nomor WhatsApp tersimpan dan langsung dipakai tautan katalog.
 - Foto contoh tidak terhapus saat produk dihapus.
+- Kelola tampilan website: hanya admin yang boleh membuka, gambar hero dan banner
+  tersimpan beserta berkasnya, gambar lama terhapus saat diganti, galeri dapat
+ditambah dan dihapus, serta beranda memakai gambar baru dengan cadangan hero bawaan
+  bila belum ada unggahan.
 
 Pengujian memakai SQLite in-memory (diatur di `phpunit.xml`), jadi tidak mengganggu
 database MySQL yang sedang dipakai.
