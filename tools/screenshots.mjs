@@ -177,6 +177,13 @@ try {
     await goto(session, `${BASE}/katalog`);
     await shoot(session, '11-katalog-smartphone.png');
 
+    // Keluar dulu agar tangkapan layar berikutnya menampilkan halaman login.
+    await goto(session, `${BASE}/admin`);
+    await session.send('Runtime.evaluate', {
+        expression: "document.querySelector('form[action$=\"/admin/logout\"]').requestSubmit(); true;",
+    });
+    await new Promise((r) => setTimeout(r, 1200));
+
     await goto(session, `${BASE}/admin/login`);
     await shoot(session, '12-login-smartphone.png');
 

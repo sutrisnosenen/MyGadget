@@ -41,8 +41,9 @@
                 <div class="about__note">
                     <strong>Catatan tugas:</strong>
                     Aplikasi ini merupakan proyek pembelajaran mata kuliah pemrograman web.
-                    Nomor WhatsApp, email, dan informasi toko yang tampil masih berupa contoh
-                    dan dapat diganti melalui file <code>.env</code>.
+                    Nomor WhatsApp sales dapat diganti dari menu Pengaturan di panel admin,
+                    sedangkan email dan identitas lain masih berupa contoh dan dapat diganti
+                    melalui file <code>.env</code>.
                 </div>
             </div>
 
@@ -52,7 +53,7 @@
                     <li>Melihat daftar HP, iPhone, dan laptop dalam satu halaman.</li>
                     <li>Mencari produk berdasarkan nama atau merek.</li>
                     <li>Memfilter katalog sesuai kategori.</li>
-                    <li>Membaca spesifikasi dan informasi toko.</li>
+                    <li>Membaca spesifikasi serta kondisi unit iPhone.</li>
                     <li>Menghubungi sales melalui WhatsApp.</li>
                 </ul>
 
@@ -77,7 +78,7 @@
                 <div class="step-card">
                     <span class="step-card__number">02</span>
                     <h3>Bandingkan detail</h3>
-                    <p>Baca harga, spesifikasi, dan informasi toko pada halaman detail produk.</p>
+                    <p>Baca harga, spesifikasi, dan kondisi unit iPhone pada halaman detail produk.</p>
                 </div>
                 <div class="step-card">
                     <span class="step-card__number">03</span>

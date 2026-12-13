@@ -188,6 +188,12 @@ code {
     white-space: nowrap;
 }
 
+.btn:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
 .btn:hover { transform: translateY(-1px); }
 .btn:active { transform: translateY(0); }
 
@@ -460,6 +466,7 @@ code {
 }
 
 .header__inner {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -539,6 +546,32 @@ code {
 }
 
 .nav-cta { margin-left: 10px; }
+
+.site-nav > a.site-nav__admin {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-left: 10px;
+    padding: 8px 13px;
+    border-radius: 9px;
+    font-size: .86rem;
+    font-weight: 600;
+    color: var(--blue-700);
+    background: #f2f7ff;
+    transition: background .16s ease, color .16s ease;
+}
+
+.site-nav > a.site-nav__admin svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.site-nav > a.site-nav__admin:hover,
+.site-nav > a.site-nav__admin.is-active {
+    background: var(--blue-100);
+    color: var(--blue-800, #1d4ed8);
+}
 
 .nav-toggle {
     display: none;
@@ -2272,6 +2305,244 @@ a.pagination__link:hover {
    Responsif
    ========================================================================== */
 
+/* ==========================================================================
+   Aksi cepat halaman detail (mobile)
+   ========================================================================== */
+
+.mobile-bar {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index: 45;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, .95);
+    border: 1px solid rgba(228, 234, 243, .9);
+    border-radius: 18px;
+    box-shadow: 0 16px 40px rgba(10, 30, 56, .18);
+    backdrop-filter: blur(12px);
+}
+
+.mobile-bar__price {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.3;
+}
+
+.mobile-bar__price span {
+    font-size: .6rem;
+    font-weight: 600;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.mobile-bar__price strong {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--navy-900);
+    white-space: nowrap;
+}
+
+.mobile-bar .btn {
+    margin-left: auto;
+    padding: 11px 16px;
+    font-size: .86rem;
+    border-radius: 12px;
+}
+
+.mobile-bar .btn__icon { width: 16px; height: 16px; }
+
+/* Informasi khusus iPhone */
+.iphone-info {
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fbfdff;
+    margin-bottom: 20px;
+}
+
+.iphone-info__head .eyebrow { margin-bottom: 4px; }
+
+.iphone-info__head p {
+    margin: 0 0 12px;
+    font-size: .8rem;
+    color: var(--muted);
+}
+
+.iphone-info__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+}
+
+.iphone-info__item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.iphone-info__item > span {
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.iphone-badge {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 6px 12px;
+    border-radius: 9px;
+    background: #eef4ff;
+    color: var(--navy-900);
+    font-size: .88rem;
+    font-weight: 600;
+}
+
+.iphone-badge--battery { background: #e7f7ee; color: #1a7f4b; }
+
+/* Form produk: blok khusus iPhone */
+.iphone-fields {
+    margin-top: 4px;
+    padding: 14px 14px 0;
+    border-radius: 12px;
+    background: #f7faff;
+}
+
+.iphone-fields.is-hidden { display: none; }
+
+.iphone-fields__head {
+    margin-bottom: 12px;
+}
+
+.iphone-fields__head h3 {
+    font-size: .95rem;
+    margin-bottom: 2px;
+}
+
+.iphone-fields__head .help { margin: 0; }
+
+/* Admin: navigasi, statistik, pengaturan */
+.admin-nav {
+    position: sticky;
+    top: 68px;
+    z-index: 40;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+}
+
+.admin-nav__inner {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 52px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.admin-nav__inner::-webkit-scrollbar { display: none; }
+
+.admin-nav a,
+.admin-nav__logout {
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    font-family: inherit;
+    font-size: .85rem;
+    font-weight: 500;
+    color: var(--body);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.admin-nav a:hover,
+.admin-nav__logout:hover { background: #f2f7ff; color: var(--blue-700); }
+
+.admin-nav a.is-active {
+    background: #f2f7ff;
+    color: var(--navy-900);
+    font-weight: 600;
+}
+
+.admin-nav__inner form { margin: 0 0 0 auto; }
+
+.admin-nav__logout { color: #b42318; }
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 18px 20px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+
+.stat-card__label {
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.stat-card__value {
+    font-family: var(--font-heading);
+    font-size: 1.9rem;
+    line-height: 1.1;
+    color: var(--navy-900);
+}
+
+.stat-card__note {
+    font-size: .76rem;
+    color: var(--muted);
+}
+
+.stat-card--ok { border-color: #cfe9d9; }
+.stat-card--ok .stat-card__value { color: #1a7f4b; }
+.stat-card--muted .stat-card__value { color: var(--muted); }
+
+.panel__title { margin: 0; font-size: .98rem; }
+
+.form-card--narrow { max-width: 660px; }
+
+.settings-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 4px 0 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #f7faff;
+}
+
+.settings-preview > span {
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.settings-preview strong { font-size: 1.05rem; color: var(--navy-900); }
+.settings-preview .link-arrow { margin-top: 4px; font-size: .82rem; }
+
 @media (max-width: 1024px) {
     .hero__grid { gap: 36px; }
     .feature-grid { grid-template-columns: repeat(2, 1fr); }
@@ -2287,34 +2558,56 @@ a.pagination__link:hover {
 
     .nav-toggle { display: flex; }
 
+    /* Dropdown kecil di dekat tombol hamburger, bukan menu layar penuh. */
     .site-nav {
         position: absolute;
-        left: 16px;
-        right: 16px;
-        top: calc(100% + 10px);
+        top: calc(100% + 8px);
+        right: 24px;
+        left: auto;
+        z-index: 120;
+        width: min(248px, calc(100vw - 32px));
         flex-direction: column;
         align-items: stretch;
-        gap: 4px;
-        padding: 12px;
+        gap: 2px;
+        padding: 8px;
         background: var(--white);
         border: 1px solid var(--line);
-        border-radius: var(--radius);
-        box-shadow: var(--shadow-md);
+        border-radius: 16px;
+        box-shadow: 0 18px 42px rgba(10, 30, 56, .16), 0 2px 8px rgba(10, 30, 56, .06);
         opacity: 0;
         visibility: hidden;
-        transform: translateY(-8px);
-        transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+        transform: translateY(-6px) scale(.97);
+        transform-origin: top right;
+        transition: opacity .18s ease, transform .18s ease, visibility .18s ease;
     }
 
     .site-nav.is-open {
         opacity: 1;
         visibility: visible;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
     }
 
-    .site-nav > a:not(.btn) { padding: 12px 14px; }
+    .site-nav > a:not(.btn) {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: .92rem;
+    }
 
-    .nav-cta { margin: 8px 0 0; }
+    .site-nav > a.is-active { background: #f2f7ff; }
+
+    .site-nav > a.site-nav__admin {
+        justify-content: flex-start;
+        margin: 6px 0 0;
+        min-height: 44px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: .9rem;
+    }
+
+    .site-nav > a.site-nav__admin.is-active { background: var(--blue-100); }
 
     .hero__grid { grid-template-columns: 1fr; }
     .hero__visual { order: -1; max-width: 560px; }
@@ -2349,54 +2642,472 @@ a.pagination__link:hover {
 }
 
 @media (max-width: 640px) {
-    body { font-size: 15px; }
+    body {
+        font-size: 15px;
+        letter-spacing: 0;
+        -webkit-tap-highlight-color: transparent;
+    }
 
     .container { padding: 0 18px; }
+    .btn { min-height: 44px; }
 
+    /* ------------------------------------------------------------------
+       Header: ringkas, logo & nama sejajar, menu minimalis
+       ------------------------------------------------------------------ */
+    .header__inner { min-height: 58px; gap: 10px; }
+    .brand { gap: 9px; }
+    .brand__mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(10, 30, 56, .2);
+    }
+    .brand__mark svg { width: 18px; height: 18px; }
     .brand__text small { display: none; }
+    .brand__text strong { font-size: 1.03rem; }
 
-    .hero { padding-top: 32px; }
-    .hero__title { font-size: clamp(1.9rem, 8vw, 2.4rem); }
-    .hero__actions .btn { flex: 1 1 100%; }
-    .hero__stats { gap: 14px 24px; }
+    .nav-toggle {
+        width: 38px;
+        height: 38px;
+        padding: 0 9px;
+        gap: 4px;
+        background: transparent;
+        border-color: transparent;
+        border-radius: 10px;
+    }
+    .nav-toggle span { height: 1.5px; }
+    .nav-toggle:active { background: #f1f6ff; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+
+    .site-nav {
+        top: calc(100% + 4px);
+        right: 18px;
+        width: min(232px, calc(100vw - 36px));
+        padding: 7px;
+        border-radius: 14px;
+    }
+    .site-nav > a:not(.btn) { padding: 10px 11px; font-size: .9rem; }
+    .site-nav > a.site-nav__admin { padding: 10px 11px; font-size: .88rem; }
+
+    /* ------------------------------------------------------------------
+       Hero: padat, tenang, katalog lebih cepat terlihat
+       ------------------------------------------------------------------ */
+    .hero { padding: 20px 0 30px; }
+    .hero__grid { gap: 20px; }
+    .hero .eyebrow {
+        font-size: .67rem;
+        letter-spacing: .08em;
+        margin-bottom: 9px;
+    }
+    .hero .eyebrow__dot { width: 6px; height: 6px; box-shadow: 0 0 0 3px rgba(59, 130, 246, .16); }
+    .hero__title {
+        font-size: clamp(1.72rem, 7.4vw, 2.05rem);
+        line-height: 1.15;
+        letter-spacing: -.03em;
+        margin-bottom: 6px;
+    }
+    .hero__subtitle { font-size: 1rem; font-weight: 500; margin-bottom: 9px; }
+    .hero__desc {
+        font-size: .9rem;
+        line-height: 1.6;
+        margin-bottom: 18px;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .hero__actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-bottom: 18px;
+    }
+    .hero__actions .btn { width: 100%; padding: 13px 18px; font-size: .92rem; }
+    .hero__actions .btn--outline { padding: 12px 18px; }
+
+    /* Statistik: satu baris tipis, tanpa kartu */
+    .hero__stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+        padding: 0;
+        margin: 0;
+        border-top: 0;
+    }
+    .hero__stats li {
+        position: relative;
+        padding: 0 8px;
+        min-width: 0;
+    }
+    .hero__stats li:first-child { padding-left: 0; }
+    .hero__stats li:last-child { padding-right: 0; }
+    .hero__stats li + li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 1px;
+        bottom: 1px;
+        width: 1px;
+        background: var(--line);
+    }
+    .hero__stats strong { font-size: .95rem; line-height: 1.25; }
+    .hero__stats span { font-size: .65rem; line-height: 1.35; }
+
+    .hero__visual { order: 0; margin-top: 2px; }
+    .hero__image-wrap { border-radius: 16px; box-shadow: var(--shadow-md); }
+    .hero__image { aspect-ratio: 16 / 9; }
     .floating-card { display: none; }
 
-    .product-grid { grid-template-columns: 1fr; }
-    .product-card__media img { aspect-ratio: 4 / 3; }
+    /* ------------------------------------------------------------------
+       Ritme antar bagian
+       ------------------------------------------------------------------ */
+    .section { padding: 40px 0; }
+    .section--tight { padding: 28px 0; }
+    .section-head { margin-bottom: 18px; gap: 8px; }
+    .section-head--center { margin-bottom: 22px; }
+    .section-head h2 { font-size: 1.3rem; }
+    .section-head p { font-size: .88rem; }
+    .eyebrow { font-size: .7rem; letter-spacing: .08em; margin-bottom: 8px; }
+    .link-arrow { font-size: .84rem; }
+    .link-arrow svg { width: 15px; height: 15px; }
 
-    .page-head { padding-top: 26px; }
-    .search-form { flex-wrap: wrap; padding: 10px; }
-    .search-form .search-form__icon { display: none; }
-    .search-form input[type="search"] { width: 100%; flex: 1 1 100%; padding: 10px 6px; }
-    .search-form .btn { width: 100%; }
+    /* ------------------------------------------------------------------
+       Kategori: kartu ringkas
+       ------------------------------------------------------------------ */
+    .category-grid { gap: 8px; }
+    .category-card {
+        display: grid;
+        grid-template-columns: 42px 1fr auto;
+        align-items: center;
+        gap: 0 12px;
+        padding: 12px 14px;
+        border-radius: 12px;
+    }
+    .category-card__icon { width: 42px; height: 42px; border-radius: 11px; }
+    .category-card__icon svg { width: 20px; height: 20px; }
+    .category-card h3 { font-size: .96rem; margin: 0; }
+    .category-card p { display: none; }
+    .category-card__meta { margin: 0; font-size: .72rem; white-space: nowrap; }
 
+    /* ------------------------------------------------------------------
+       Produk: kartu horizontal, border & bayangan tipis
+       ------------------------------------------------------------------ */
+    .product-grid { grid-template-columns: 1fr; gap: 10px; }
+    .product-card {
+        flex-direction: row;
+        border-radius: 14px;
+        box-shadow: none;
+    }
+    .product-card__media {
+        flex: 0 0 38%;
+        width: 38%;
+        min-height: 124px;
+        border-bottom: 0;
+        border-right: 1px solid var(--line);
+        background: #f4f7fc;
+    }
+    .product-card__media img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+    }
+    .product-card__media .badge {
+        top: 7px;
+        left: 7px;
+        padding: 3px 7px;
+        font-size: .6rem;
+        letter-spacing: .02em;
+    }
+    .product-card__body { padding: 11px 13px 12px; }
+    .product-card__brand { font-size: .6rem; margin-bottom: 3px; }
+    .product-card__title { font-size: .9rem; line-height: 1.35; margin-bottom: 0; }
+    .product-card__title a {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .product-card__desc { display: none; }
+    .product-card__footer { padding-top: 9px; border-top: 0; gap: 6px; align-items: center; }
+    .product-card__actions { gap: 5px; }
+    .product-card__actions .btn--ghost { display: none; }
+    .product-card__actions .icon-btn { width: 36px; height: 36px; border-radius: 10px; }
+    .product-card__actions .icon-btn svg { width: 16px; height: 16px; }
+    .product-card .price { font-size: .95rem; letter-spacing: -.01em; }
+    .product-card .stock { font-size: .65rem; }
+
+    /* ------------------------------------------------------------------
+       Katalog
+       ------------------------------------------------------------------ */
+    .page-head { padding-top: 22px; }
+    .page-head h1 { font-size: clamp(1.5rem, 6.6vw, 1.85rem); }
+    .page-head__content { margin-bottom: 16px; }
+    .page-head p { font-size: .88rem; }
+    .search-form {
+        flex-wrap: nowrap;
+        gap: 6px;
+        padding: 5px 5px 5px 12px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+    }
+    .search-form .search-form__icon { display: grid; }
+    .search-form input[type="search"] {
+        width: auto;
+        flex: 1 1 auto;
+        padding: 9px 2px;
+        font-size: .9rem;
+    }
+    .search-form .btn { width: auto; flex: 0 0 auto; padding: 10px 14px; font-size: .82rem; }
     .search-form--sm { width: 100%; max-width: none; }
+    .chip-row {
+        margin: 0 -18px;
+        padding: 0 18px 16px;
+        gap: 6px;
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+        mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+    }
+    .chip { padding: 6px 12px; font-size: .78rem; }
+    .catalog-toolbar { flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 14px; }
+    .catalog-meta { font-size: .8rem; }
 
-    .catalog-toolbar { flex-direction: column; align-items: flex-start; gap: 8px; }
+    /* ------------------------------------------------------------------
+       Detail produk: urutan visual foto → nama → harga → info → isi
+       ------------------------------------------------------------------ */
+    .detail-page { padding-bottom: calc(94px + env(safe-area-inset-bottom, 0px)); }
+    .detail-page > .container {
+        display: flex;
+        flex-direction: column;
+    }
+    .detail-page .breadcrumb {
+        order: 0;
+        font-size: .74rem;
+        margin-bottom: 12px;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+    .detail-page .breadcrumb span[aria-current] {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .detail-page .detail { display: contents; }
+    .detail-page .detail__media { order: 1; max-width: none; }
+    .detail-page .detail__info { display: contents; }
 
-    .detail__actions .btn { flex: 1 1 100%; }
-    .fact-grid { grid-template-columns: 1fr; }
+    .detail-page .detail__image { border-radius: 16px; }
+    .detail-page .detail__image img { aspect-ratio: 4 / 3; }
+    .detail-page .detail__image .badge { top: 10px; left: 10px; padding: 4px 9px; font-size: .66rem; }
+    .detail-page .detail__caption { font-size: .68rem; line-height: 1.5; margin-top: 7px; }
 
-    .spec-list > div { grid-template-columns: 1fr; gap: 2px; padding: 10px 0; }
+    .detail-page .detail__meta { order: 2; margin: 14px 0 6px; }
+    .detail-page .detail__brand { font-size: .68rem; letter-spacing: .1em; }
+    .detail-page .detail__info h1 {
+        order: 3;
+        font-size: clamp(1.38rem, 5.8vw, 1.68rem);
+        line-height: 1.25;
+        letter-spacing: -.025em;
+        margin-bottom: 6px;
+    }
+    .detail-page .detail__short {
+        order: 4;
+        font-size: .89rem;
+        line-height: 1.6;
+        margin-bottom: 14px;
+    }
 
-    .footer__grid { grid-template-columns: 1fr; gap: 28px; }
-    .footer__contact { flex-direction: column !important; gap: 10px !important; }
-    .footer__bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+    /* Harga: penekanan bersih tanpa kotak dekoratif */
+    .detail-page .detail__price-box {
+        order: 5;
+        gap: 0;
+        padding: 0 0 14px;
+        margin-bottom: 16px;
+        background: none;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        border-radius: 0;
+    }
+    .detail-page .detail__price-label { font-size: .64rem; letter-spacing: .1em; }
+    .detail-page .detail__price-box .price--xl {
+        font-size: clamp(1.45rem, 6.6vw, 1.8rem);
+        line-height: 1.2;
+    }
+    .detail-page .detail__price-note { font-size: .7rem; line-height: 1.5; margin-top: 5px; }
 
+    .detail-page .iphone-info {
+        order: 5;
+        margin-bottom: 16px;
+        padding: 13px 14px;
+        border-radius: 12px;
+    }
+    .detail-page .iphone-info__head p { font-size: .75rem; margin-bottom: 10px; }
+    .detail-page .iphone-info__grid { gap: 8px 22px; }
+    .detail-page .iphone-info__item > span { font-size: .62rem; }
+    .detail-page .iphone-badge { padding: 5px 10px; font-size: .82rem; border-radius: 8px; }
+
+    /* Info ringkas: dua kolom dengan pemisah tipis */
+    .detail-page .fact-grid {
+        order: 6;
+        margin-bottom: 20px;
+        border-radius: 12px;
+    }
+    .detail-page .fact-grid > div { padding: 10px 12px; gap: 1px; }
+    .detail-page .fact-grid dt { font-size: .62rem; letter-spacing: .05em; }
+    .detail-page .fact-grid dd { font-size: .85rem; }
+
+    .detail-page .detail__body {
+        order: 7;
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+        gap: 22px;
+    }
+    .detail-page .detail__description h2,
+    .detail-page .spec-card h2 { font-size: 1.08rem; margin-bottom: 10px; }
+    .detail-page .detail__description p { font-size: .89rem; line-height: 1.7; margin-bottom: 0; }
+
+    .detail-page .spec-card {
+        padding: 16px 16px 6px;
+        border-radius: 14px;
+        box-shadow: none;
+    }
+    .detail-page .spec-list { border-top: 1px solid var(--line); }
+    .detail-page .spec-list > div {
+        grid-template-columns: 40% 1fr;
+        gap: 10px;
+        padding: 10px 0;
+        font-size: .84rem;
+    }
+    .detail-page .spec-list dt { font-size: .8rem; line-height: 1.5; }
+    .detail-page .spec-list dd { font-size: .84rem; line-height: 1.5; }
+
+    .detail-page .store-card {
+        order: 8;
+        gap: 12px;
+        padding: 13px 14px;
+        margin-top: 20px;
+        border-radius: 12px;
+        background: #f8fbff;
+    }
+    .detail-page .store-card__icon { width: 38px; height: 38px; border-radius: 10px; }
+    .detail-page .store-card__icon svg { width: 19px; height: 19px; }
+    .detail-page .store-card h2 { font-size: .88rem; margin-bottom: 2px; }
+    .detail-page .store-card p { font-size: .78rem; line-height: 1.55; }
+
+    .detail-page .detail__actions {
+        order: 9;
+        gap: 8px;
+        margin: 18px 0 0;
+    }
+    .detail-page .detail__actions .btn { flex: 1 1 100%; padding: 13px 18px; font-size: .9rem; }
+    .detail-page .related { order: 10; }
+
+    /* ------------------------------------------------------------------
+       Keunggulan
+       ------------------------------------------------------------------ */
+    .feature-grid { grid-template-columns: 1fr; gap: 8px; }
+    .feature-card {
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        column-gap: 13px;
+        align-items: start;
+        padding: 14px 15px;
+        border-radius: 12px;
+    }
+    .feature-card__icon { grid-row: span 2; width: 44px; height: 44px; margin-bottom: 0; border-radius: 11px; }
+    .feature-card h3 { margin-bottom: 3px; font-size: .94rem; }
+    .feature-card p { font-size: .8rem; line-height: 1.55; }
+
+    .cta-band { padding: 22px 20px; gap: 16px; border-radius: 16px; }
+    .cta-band h2 { font-size: 1.22rem; }
+    .cta-band p { font-size: .86rem; }
+    .cta-band__actions { width: 100%; gap: 8px; }
+    .cta-band__actions .btn { flex: 1 1 100%; padding: 13px 18px; font-size: .9rem; }
+
+    /* ------------------------------------------------------------------
+       Sticky bar: tipis, aman dari tepi & safe area
+       ------------------------------------------------------------------ */
+    .mobile-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        left: 12px;
+        right: 12px;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        padding: 8px 9px 8px 14px;
+        border-radius: 14px;
+        border-color: rgba(214, 224, 238, .9);
+        box-shadow: 0 10px 26px rgba(10, 30, 56, .14);
+        background: rgba(255, 255, 255, .94);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(14px);
+        transition: opacity .2s ease, transform .2s ease;
+    }
+    .mobile-bar.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .mobile-bar__price { gap: 1px; }
+    .mobile-bar__price span { font-size: .55rem; letter-spacing: .1em; }
+    .mobile-bar__price strong { font-size: .95rem; }
+    .mobile-bar .btn {
+        margin-left: auto;
+        gap: 7px;
+        padding: 10px 14px;
+        font-size: .83rem;
+        border-radius: 10px;
+    }
+    .mobile-bar .btn__icon { width: 15px; height: 15px; }
+
+    /* ------------------------------------------------------------------
+       Footer
+       ------------------------------------------------------------------ */
+    .footer__grid { grid-template-columns: 1fr 1fr; gap: 22px 18px; }
+    .footer__brand { grid-column: 1 / -1; }
+    .footer__col:last-child { grid-column: 1 / -1; }
+    .footer__contact {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 18px !important;
+    }
+    .footer__bottom { flex-direction: column; align-items: flex-start; gap: 6px; }
+
+    /* ------------------------------------------------------------------
+       Admin & auth
+       ------------------------------------------------------------------ */
     .page-title-row { flex-direction: column; align-items: stretch; }
     .page-title-row .btn { width: 100%; }
-
-    .form-card { padding: 20px 18px; }
+    .form-card { padding: 20px 18px; border-radius: 14px; }
     .field-row { grid-template-columns: 1fr; }
     .spec-row { grid-template-columns: 1fr 1fr; }
     .spec-row .icon-btn { grid-column: 1 / -1; justify-self: end; }
     .form-actions .btn { flex: 1 1 100%; }
-
     .admin-header__actions { gap: 8px; }
     .admin-link { display: none; }
-
+    .admin-nav { top: 68px; }
+    .admin-nav__inner { min-height: 46px; gap: 2px; padding: 0 16px; }
+    .admin-nav a, .admin-nav__logout { padding: 6px 8px; font-size: .78rem; }
+    .admin-nav__inner form { margin-left: 0; }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .stat-card { padding: 14px 15px; border-radius: 12px; }
+    .stat-card__value { font-size: 1.55rem; }
+    .form-card--narrow { max-width: none; }
     .table { min-width: 680px; }
     .panel__toolbar { align-items: stretch; }
+}
+
+@media (max-width: 380px) {
+    .container { padding: 0 15px; }
+    .site-nav { right: 15px; width: min(232px, calc(100vw - 30px)); }
+    .hero__title { font-size: 1.62rem; }
+    .hero__stats span { font-size: .62rem; }
+    .detail-page .spec-list > div { grid-template-columns: 1fr; gap: 2px; padding: 9px 0; }
+    .detail-page .spec-list dt { font-size: .68rem; text-transform: uppercase; letter-spacing: .05em; }
+    .detail-page .fact-grid > div { padding: 9px 10px; }
+    .product-card__media { flex: 0 0 36%; width: 36%; min-height: 118px; }
+    .product-card__title { font-size: .86rem; }
+    .mobile-bar { padding-left: 12px; }
+    .mobile-bar .btn { padding: 9px 12px; font-size: .8rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

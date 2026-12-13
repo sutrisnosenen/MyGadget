@@ -12,22 +12,19 @@ class Product extends Model
 {
     use HasFactory;
 
-    /**
-     * Daftar kategori yang dipakai aplikasi.
-     * Key disimpan di database, value ditampilkan ke pengunjung.
-     */
-    public const CATEGORIES = [
-        'android' => 'Smartphone Android',
-        'iphone' => 'iPhone',
-        'laptop' => 'Laptop',
-    ];
+    public const STOCK_STATUSES = ['Tersedia', 'Pre-order', 'Habis'];
 
-    public const STOCK_STATUSES = ['Tersedia', 'Terbatas', 'Pre-order'];
+    public const IPHONE_CONDITIONS = ['New', 'Second'];
+
+    public const IPHONE_UNITS = ['Inter', 'iBox'];
 
     protected $fillable = [
         'name',
         'slug',
         'category',
+        'iphone_condition',
+        'iphone_unit',
+        'battery_health',
         'brand',
         'price',
         'image',
@@ -44,6 +41,7 @@ class Product extends Model
     {
         return [
             'price' => 'integer',
+            'battery_health' => 'integer',
             'specs' => 'array',
             'is_featured' => 'boolean',
         ];
@@ -65,7 +63,30 @@ class Product extends Model
 
     public function categoryLabel(): string
     {
-        return self::CATEGORIES[$this->category] ?? 'Gadget';
+        return Category::nameFor($this->category);
+    }
+
+    public function isIphone(): bool
+    {
+        return $this->category === 'iphone';
+    }
+
+    /**
+     * Informasi khusus iPhone yang layak ditampilkan.
+     *
+     * @return array<int, array{label: string, value: string}>
+     */
+    public function iphoneDetails(): array
+    {
+        if (! $this->isIphone()) {
+            return [];
+        }
+
+        return array_values(array_filter([
+            $this->iphone_condition ? ['label' => 'Kondisi', 'value' => $this->iphone_condition] : null,
+            $this->iphone_unit ? ['label' => 'Jenis unit', 'value' => $this->iphone_unit] : null,
+            $this->battery_health !== null ? ['label' => 'Battery health', 'value' => $this->battery_health.'%'] : null,
+        ]));
     }
 
     /** Tautan WhatsApp dengan pesan otomatis berisi nama & harga produk. */
@@ -92,7 +113,7 @@ class Product extends Model
     /** Filter kategori; nilai yang tidak dikenal diabaikan (menampilkan semua). */
     public function scopeOfCategory(Builder $query, ?string $category): Builder
     {
-        if (! array_key_exists((string) $category, self::CATEGORIES)) {
+        if (! array_key_exists((string) $category, Category::labels())) {
             return $query;
         }
 

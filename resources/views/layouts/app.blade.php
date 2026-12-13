@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>@yield('title', 'MyGadget — Katalog Gadget Impianmu')</title>
     <meta name="description" content="@yield('description', 'MyGadget adalah katalog digital untuk menemukan informasi harga, spesifikasi, dan ketersediaan HP serta laptop dalam satu tempat.')">
     <meta name="theme-color" content="#0b1f3b">

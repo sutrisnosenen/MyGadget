@@ -15,7 +15,7 @@ return [
     'tagline' => env('MYGADGET_TAGLINE', 'Sales Gadget Ramah dan Tepercaya'),
 
     // Nomor WhatsApp sales. Format yang disarankan: 628xxxxxxxxxx (tanpa +).
-    'whatsapp' => env('MYGADGET_WHATSAPP', '6281234567890'),
+    'whatsapp' => env('MYGADGET_WHATSAPP', '6285185621387'),
     'email' => env('MYGADGET_EMAIL', 'halo@mygadget.test'),
     'instagram' => env('MYGADGET_INSTAGRAM', 'mygadget.id'),
 

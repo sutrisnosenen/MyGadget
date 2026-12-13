@@ -37,7 +37,7 @@
                     <a class="btn btn--wa btn--full" href="{{ \App\Support\WhatsApp::generalLink() }}" target="_blank" rel="noopener">
                         Chat via WhatsApp
                     </a>
-                    <p class="contact-card__hint">Nomor contoh. Ganti di <code>MYGADGET_WHATSAPP</code> pada file <code>.env</code>.</p>
+                    <p class="contact-card__hint">Nomor sales resmi MyGadget. Admin dapat menggantinya kapan saja dari menu Pengaturan di panel admin.</p>
                 </div>
 
                 <div class="contact-info">
@@ -47,10 +47,6 @@
                         <div>
                             <dt>Jam layanan</dt>
                             <dd>{{ config('mygadget.operating_hours') }}</dd>
-                        </div>
-                        <div>
-                            <dt>Lokasi</dt>
-                            <dd>{{ config('mygadget.store_city') }} (alamat lengkap menyusul)</dd>
                         </div>
                         <div>
                             <dt>Email</dt>
@@ -64,15 +60,11 @@
                                 </a>
                             </dd>
                         </div>
-                        <div>
-                            <dt>Toko</dt>
-                            <dd>{{ config('mygadget.store_name') }}</dd>
-                        </div>
                     </dl>
 
                     <p class="contact-info__note">
-                        Semua kontak di halaman ini adalah placeholder yang aman untuk dipublikasikan.
-                        Pemilik aplikasi dapat menggantinya kapan saja tanpa mengubah kode.
+                        MyGadget adalah katalog digital pribadi, bukan website resmi satu toko.
+                        Produk yang ditampilkan berasal dari beberapa toko tempat sales bekerja.
                     </p>
 
                     <a class="link-arrow" href="{{ route('catalog.index') }}">

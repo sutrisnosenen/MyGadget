@@ -17,7 +17,7 @@
                     <span class="eyebrow">Katalog Produk</span>
                     <h1>Pilih gadget yang paling cocok untukmu.</h1>
                     <p>
-                        {{ $totalProducts }} produk dari MyGadget Official Store. Gunakan pencarian
+                        {{ $totalProducts }} produk pilihan MyGadget. Gunakan pencarian
                         atau filter kategori untuk mempersempit pilihan.
                     </p>
                 </div>
@@ -36,7 +36,7 @@
                     id="q"
                     name="q"
                     value="{{ $search }}"
-                    placeholder="Cari iPhone, Samsung, MacBook..."
+                    placeholder="Cari produk atau merek..."
                     autocomplete="off"
                 >
                 <input type="hidden" name="kategori" value="{{ $category }}">
@@ -48,18 +48,12 @@
                    href="{{ route('catalog.index', array_filter(['q' => $search])) }}">
                     Semua Produk
                 </a>
-                <a class="chip {{ $category === 'android' ? 'is-active' : '' }}"
-                   href="{{ route('catalog.index', array_filter(['q' => $search, 'kategori' => 'android'])) }}">
-                    Smartphone Android
-                </a>
-                <a class="chip {{ $category === 'iphone' ? 'is-active' : '' }}"
-                   href="{{ route('catalog.index', array_filter(['q' => $search, 'kategori' => 'iphone'])) }}">
-                    iPhone
-                </a>
-                <a class="chip {{ $category === 'laptop' ? 'is-active' : '' }}"
-                   href="{{ route('catalog.index', array_filter(['q' => $search, 'kategori' => 'laptop'])) }}">
-                    Laptop
-                </a>
+                @foreach ($categories as $slug => $label)
+                    <a class="chip {{ $category === $slug ? 'is-active' : '' }}"
+                       href="{{ route('catalog.index', array_filter(['q' => $search, 'kategori' => $slug])) }}">
+                        {{ $label }}
+                    </a>
+                @endforeach
             </div>
         </div>
     </section>

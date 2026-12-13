@@ -31,13 +31,22 @@
             <div class="admin-header__actions">
                 <a class="admin-link" href="{{ route('catalog.index') }}" target="_blank" rel="noopener">Lihat Katalog</a>
                 <span class="admin-user">{{ auth()->user()->name }}</span>
-                <form method="POST" action="{{ route('admin.logout') }}">
-                    @csrf
-                    <button class="btn btn--outline btn--sm" type="submit">Keluar</button>
-                </form>
             </div>
         </div>
     </header>
+
+    <nav class="admin-nav" aria-label="Navigasi panel admin">
+        <div class="container admin-nav__inner">
+            <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.dashboard') ? 'is-active' : '' }}">Dashboard</a>
+            <a href="{{ route('admin.products.index') }}" class="{{ request()->routeIs('admin.products.*') ? 'is-active' : '' }}">Produk</a>
+            <a href="{{ route('admin.categories.index') }}" class="{{ request()->routeIs('admin.categories.*') ? 'is-active' : '' }}">Kategori</a>
+            <a href="{{ route('admin.settings.edit') }}" class="{{ request()->routeIs('admin.settings.*') ? 'is-active' : '' }}">Pengaturan</a>
+            <form method="POST" action="{{ route('admin.logout') }}">
+                @csrf
+                <button type="submit" class="admin-nav__logout">Logout</button>
+            </form>
+        </div>
+    </nav>
 
     <main class="admin-main">
         <div class="container">

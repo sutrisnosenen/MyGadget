@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
@@ -36,6 +37,7 @@ class ProductController extends Controller
                 'stock_status' => 'Tersedia',
                 'specs' => [],
             ]),
+            'categories' => Category::labels(),
         ]);
     }
 
@@ -64,6 +66,7 @@ class ProductController extends Controller
     {
         return view('admin.products.edit', [
             'product' => $product,
+            'categories' => Category::labels(),
         ]);
     }
 
@@ -104,15 +107,19 @@ class ProductController extends Controller
      */
     private function validatedData(Request $request): array
     {
+        $isIphone = $request->input('category') === 'iphone';
+        $isSecond = $isIphone && $request->input('iphone_condition') === 'Second';
+
         $data = $request->validate([
             'name' => ['required', 'string', 'max:120'],
-            'category' => ['required', Rule::in(array_keys(Product::CATEGORIES))],
+            'category' => ['required', 'string', Rule::exists('categories', 'slug')],
+            'iphone_condition' => [Rule::requiredIf($isIphone), 'nullable', Rule::in(Product::IPHONE_CONDITIONS)],
+            'iphone_unit' => [Rule::requiredIf($isIphone), 'nullable', Rule::in(Product::IPHONE_UNITS)],
+            'battery_health' => [Rule::requiredIf($isSecond), 'nullable', 'integer', 'between:0,100'],
             'brand' => ['required', 'string', 'max:60'],
             'price' => ['required', 'integer', 'min:0'],
             'short_description' => ['required', 'string', 'max:180'],
             'description' => ['required', 'string'],
-            'store_name' => ['required', 'string', 'max:100'],
-            'store_city' => ['required', 'string', 'max:80'],
             'stock_status' => ['required', Rule::in(Product::STOCK_STATUSES)],
             'spec_labels' => ['nullable', 'array'],
             'spec_labels.*' => ['nullable', 'string', 'max:60'],
@@ -122,13 +129,17 @@ class ProductController extends Controller
         ], [
             'name.required' => 'Nama produk wajib diisi.',
             'category.required' => 'Kategori wajib dipilih.',
-            'category.in' => 'Kategori tidak valid.',
+            'category.exists' => 'Kategori tidak valid.',
+            'iphone_condition.required' => 'Kondisi unit iPhone wajib dipilih.',
+            'iphone_condition.in' => 'Kondisi unit hanya boleh New atau Second.',
+            'iphone_unit.required' => 'Jenis unit iPhone wajib dipilih.',
+            'iphone_unit.in' => 'Jenis unit hanya boleh Inter atau iBox.',
+            'battery_health.required' => 'Battery health wajib diisi untuk unit Second.',
+            'battery_health.between' => 'Battery health harus antara 0 sampai 100.',
             'price.required' => 'Harga wajib diisi.',
             'price.integer' => 'Harga harus berupa angka tanpa titik atau koma.',
             'short_description.required' => 'Deskripsi singkat wajib diisi.',
             'description.required' => 'Deskripsi lengkap wajib diisi.',
-            'store_name.required' => 'Nama toko wajib diisi.',
-            'store_city.required' => 'Kota toko wajib diisi.',
             'image.image' => 'File harus berupa gambar.',
             'image.mimes' => 'Format gambar harus JPG, PNG, atau WEBP.',
             'image.max' => 'Ukuran gambar maksimal 2 MB.',
@@ -146,6 +157,16 @@ class ProductController extends Controller
 
         $data['specs'] = $specs;
         $data['is_featured'] = $request->boolean('is_featured');
+
+        // Informasi iPhone tidak boleh menempel pada Android atau laptop.
+        if (! $isIphone) {
+            $data['iphone_condition'] = null;
+            $data['iphone_unit'] = null;
+            $data['battery_health'] = null;
+        } elseif ($data['iphone_condition'] === 'New' && ! $request->filled('battery_health')) {
+            $data['battery_health'] = null;
+        }
+
         unset($data['spec_labels'], $data['spec_values']);
 
         return $data;

@@ -79,7 +79,7 @@ class CatalogTest extends TestCase
         $response->assertSee('Produk tidak ditemukan');
     }
 
-    public function test_product_detail_shows_specs_store_info_and_whatsapp_link(): void
+    public function test_product_detail_shows_specs_iphone_info_and_whatsapp_link(): void
     {
         $response = $this->get('/katalog/iphone-13-128gb');
 
@@ -87,9 +87,11 @@ class CatalogTest extends TestCase
         $response->assertSee('iPhone 13 128GB');
         $response->assertSee('Rp 8.999.000');
         $response->assertSee('Apple A15 Bionic');
-        $response->assertSee('MyGadget Official Store');
+        $response->assertSee('Informasi unit iPhone');
+        $response->assertSee('Second');
+        $response->assertSee('88%');
         $response->assertSee('Hubungi via WhatsApp');
-        $response->assertSee('https://wa.me/6281234567890', false);
+        $response->assertSee('https://wa.me/6285185621387', false);
     }
 
     public function test_unknown_product_returns_not_found(): void

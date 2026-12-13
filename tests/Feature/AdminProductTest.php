@@ -41,7 +41,7 @@ class AdminProductTest extends TestCase
             'password' => 'password',
         ]);
 
-        $response->assertRedirect(route('admin.products.index'));
+        $response->assertRedirect(route('admin.dashboard'));
         $this->assertAuthenticatedAs($admin);
     }
 
@@ -119,7 +119,7 @@ class AdminProductTest extends TestCase
             'description' => 'Deskripsi lengkap produk baru untuk pengujian.',
             'store_name' => 'MyGadget Official Store',
             'store_city' => 'Bandung',
-            'stock_status' => 'Terbatas',
+            'stock_status' => 'Pre-order',
             'spec_labels' => ['RAM'],
             'spec_values' => ['16 GB'],
         ]);

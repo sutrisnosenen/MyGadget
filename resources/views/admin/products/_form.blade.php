@@ -38,8 +38,8 @@
         <div class="field-row">
             <div class="field">
                 <label for="category">Kategori <span class="req">*</span></label>
-                <select id="category" name="category" required>
-                    @foreach (\App\Models\Product::CATEGORIES as $value => $label)
+                <select id="category" name="category" required data-category-select>
+                    @foreach ($categories as $value => $label)
                         <option value="{{ $value }}" @selected(old('category', $product->category) === $value)>{{ $label }}</option>
                     @endforeach
                 </select>
@@ -72,6 +72,45 @@
             <textarea id="description" name="description" rows="6" required>{{ old('description', $product->description) }}</textarea>
             @error('description') <span class="error">{{ $message }}</span> @enderror
         </div>
+
+        {{-- Khusus iPhone: kondisi unit, jenis unit, dan battery health. --}}
+        <div class="iphone-fields" data-iphone-fields>
+            <div class="iphone-fields__head">
+                <h3>Informasi unit iPhone</h3>
+                <p class="help">Wajib untuk kategori iPhone. Kosongkan battery health jika unit New.</p>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="iphone_condition">Kondisi unit <span class="req">*</span></label>
+                    <select id="iphone_condition" name="iphone_condition" data-iphone-required>
+                        <option value="" @selected(! old('iphone_condition', $product->iphone_condition))>Pilih kondisi</option>
+                        @foreach (\App\Models\Product::IPHONE_CONDITIONS as $condition)
+                            <option value="{{ $condition }}" @selected(old('iphone_condition', $product->iphone_condition) === $condition)>{{ $condition }}</option>
+                        @endforeach
+                    </select>
+                    @error('iphone_condition') <span class="error">{{ $message }}</span> @enderror
+                </div>
+
+                <div class="field">
+                    <label for="iphone_unit">Jenis unit <span class="req">*</span></label>
+                    <select id="iphone_unit" name="iphone_unit" data-iphone-required>
+                        <option value="" @selected(! old('iphone_unit', $product->iphone_unit))>Pilih jenis unit</option>
+                        @foreach (\App\Models\Product::IPHONE_UNITS as $unit)
+                            <option value="{{ $unit }}" @selected(old('iphone_unit', $product->iphone_unit) === $unit)>{{ $unit }}</option>
+                        @endforeach
+                    </select>
+                    @error('iphone_unit') <span class="error">{{ $message }}</span> @enderror
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="battery_health">Battery health (%)</label>
+                <input type="number" id="battery_health" name="battery_health" value="{{ old('battery_health', $product->battery_health) }}" min="0" max="100" step="1" placeholder="Contoh: 88" data-battery-input>
+                <span class="help">Wajib diisi untuk unit Second. Unit New boleh dikosongkan.</span>
+                @error('battery_health') <span class="error">{{ $message }}</span> @enderror
+            </div>
+        </div>
     </div>
 
     <div class="form-card">
@@ -98,27 +137,13 @@
         </div>
 
         <div class="field">
-            <label for="store_name">Nama toko <span class="req">*</span></label>
-            <input type="text" id="store_name" name="store_name" value="{{ old('store_name', $product->store_name ?? config('mygadget.store_name')) }}" maxlength="100" required>
-            @error('store_name') <span class="error">{{ $message }}</span> @enderror
-        </div>
-
-        <div class="field-row">
-            <div class="field">
-                <label for="store_city">Kota toko <span class="req">*</span></label>
-                <input type="text" id="store_city" name="store_city" value="{{ old('store_city', $product->store_city ?? config('mygadget.store_city')) }}" maxlength="80" required>
-                @error('store_city') <span class="error">{{ $message }}</span> @enderror
-            </div>
-
-            <div class="field">
-                <label for="stock_status">Status stok <span class="req">*</span></label>
-                <select id="stock_status" name="stock_status" required>
-                    @foreach (\App\Models\Product::STOCK_STATUSES as $status)
-                        <option value="{{ $status }}" @selected(old('stock_status', $product->stock_status) === $status)>{{ $status }}</option>
-                    @endforeach
-                </select>
-                @error('stock_status') <span class="error">{{ $message }}</span> @enderror
-            </div>
+            <label for="stock_status">Status ketersediaan <span class="req">*</span></label>
+            <select id="stock_status" name="stock_status" required>
+                @foreach (\App\Models\Product::STOCK_STATUSES as $status)
+                    <option value="{{ $status }}" @selected(old('stock_status', $product->stock_status) === $status)>{{ $status }}</option>
+                @endforeach
+            </select>
+            @error('stock_status') <span class="error">{{ $message }}</span> @enderror
         </div>
 
         <label class="checkbox">

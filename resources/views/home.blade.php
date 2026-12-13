@@ -16,8 +16,7 @@
                 <h1 class="hero__title">Selamat Datang di <span class="text-accent">MyGadget</span>!</h1>
                 <p class="hero__subtitle">Temukan Gadget Impianmu.</p>
                 <p class="hero__desc">
-                    Semua informasi HP, iPhone, dan laptop kini ada di satu tempat.
-                    Bandingkan harga, baca spesifikasi lengkap, dan tanyakan stok langsung
+                    Bandingkan harga, baca spesifikasi, dan tanyakan stok langsung
                     ke sales tanpa perlu membuat akun.
                 </p>
 
@@ -88,49 +87,44 @@
             </div>
 
             <div class="category-grid">
-                <a class="category-card" href="{{ route('catalog.index', ['kategori' => 'android']) }}">
-                    <span class="category-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="6" y="2.5" width="12" height="19" rx="2.6"/>
-                            <path d="M11 18.5h2"/>
-                            <path d="M9.5 5h5"/>
-                        </svg>
-                    </span>
-                    <div>
-                        <h3>Smartphone</h3>
-                        <p>Android dengan berbagai pilihan harga dan performa.</p>
-                    </div>
-                    <span class="category-card__meta">{{ $categoryCounts['android'] }} produk</span>
-                </a>
-
-                <a class="category-card" href="{{ route('catalog.index', ['kategori' => 'iphone']) }}">
-                    <span class="category-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="6" y="2.5" width="12" height="19" rx="2.6"/>
-                            <path d="M8.5 4.5h7"/>
-                            <circle cx="12" cy="17.2" r="1.2"/>
-                        </svg>
-                    </span>
-                    <div>
-                        <h3>iPhone</h3>
-                        <p>Ekosistem Apple dengan kamera dan performa konsisten.</p>
-                    </div>
-                    <span class="category-card__meta">{{ $categoryCounts['iphone'] }} produk</span>
-                </a>
-
-                <a class="category-card" href="{{ route('catalog.index', ['kategori' => 'laptop']) }}">
-                    <span class="category-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="4" y="5" width="16" height="11" rx="1.8"/>
-                            <path d="M2.5 19.5h19"/>
-                        </svg>
-                    </span>
-                    <div>
-                        <h3>Laptop</h3>
-                        <p>Dari ultrabook ringan sampai laptop gaming pemula.</p>
-                    </div>
-                    <span class="category-card__meta">{{ $categoryCounts['laptop'] }} produk</span>
-                </a>
+                @foreach ($categories as $category)
+                    <a class="category-card" href="{{ route('catalog.index', ['kategori' => $category->slug]) }}">
+                        <span class="category-card__icon" aria-hidden="true">
+                            @switch($category->slug)
+                                @case('android')
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="6" y="2.5" width="12" height="19" rx="2.6"/>
+                                        <path d="M11 18.5h2"/>
+                                        <path d="M9.5 5h5"/>
+                                    </svg>
+                                    @break
+                                @case('iphone')
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="6" y="2.5" width="12" height="19" rx="2.6"/>
+                                        <path d="M8.5 4.5h7"/>
+                                        <circle cx="12" cy="17.2" r="1.2"/>
+                                    </svg>
+                                    @break
+                                @case('laptop')
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="4" y="5" width="16" height="11" rx="1.8"/>
+                                        <path d="M2.5 19.5h19"/>
+                                    </svg>
+                                    @break
+                                @default
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3.5" y="6" width="17" height="12" rx="2"/>
+                                        <path d="M8 21h8M12 18v3"/>
+                                    </svg>
+                            @endswitch
+                        </span>
+                        <div>
+                            <h3>{{ $category->slug === 'android' ? 'Smartphone' : $category->name }}</h3>
+                            <p>{{ ['android' => 'Android dengan berbagai pilihan harga dan performa.', 'iphone' => 'Ekosistem Apple dengan kamera dan performa konsisten.', 'laptop' => 'Dari ultrabook ringan sampai laptop gaming pemula.'][$category->slug] ?? 'Pilihan produk '.$category->name.' terbaru.' }}</p>
+                        </div>
+                        <span class="category-card__meta">{{ $category->products_count }} produk</span>
+                    </a>
+                @endforeach
             </div>
         </div>
     </section>

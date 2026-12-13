@@ -57,8 +57,8 @@
                     {{ config('mygadget.operating_hours') }}
                 </li>
                 <li>
-                    <span>Lokasi</span>
-                    {{ config('mygadget.store_city') }}
+                    <span>Layanan</span>
+                    Konsultasi via WhatsApp
                 </li>
             </ul>
         </div>

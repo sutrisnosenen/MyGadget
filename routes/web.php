@@ -1,6 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\HomeController;
@@ -32,10 +35,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
     });
 
     Route::middleware('auth')->group(function () {
-        Route::get('/', fn () => redirect()->route('admin.products.index'))->name('dashboard');
+        Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
         Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
 
         Route::resource('products', AdminProductController::class)->except(['show']);
+        Route::resource('categories', AdminCategoryController::class)->except(['show']);
+
+        Route::get('/pengaturan', [SettingController::class, 'edit'])->name('settings.edit');
+        Route::put('/pengaturan', [SettingController::class, 'update'])->name('settings.update');
     });
 });

@@ -3,6 +3,7 @@
 namespace App\Support;
 
 use App\Models\Product;
+use App\Models\Setting;
 
 /**
  * Membantu membuat tautan WhatsApp agar semua tombol memakai
@@ -12,8 +13,8 @@ class WhatsApp
 {
     public static function number(): string
     {
-        // Hanya ambil angka, lalu ubah awalan 0 menjadi 62.
-        $number = preg_replace('/\D+/', '', (string) config('mygadget.whatsapp')) ?? '';
+        // Nomor dapat diubah admin dari halaman Pengaturan; config menjadi cadangan.
+        $number = preg_replace('/\D+/', '', (string) Setting::get('whatsapp_number', config('mygadget.whatsapp'))) ?? '';
 
         if (str_starts_with($number, '0')) {
             $number = '62'.substr($number, 1);
@@ -31,6 +32,12 @@ class WhatsApp
         }
 
         return $url;
+    }
+
+    /** Nomor rapi untuk ditampilkan, contoh: 6285185621387. */
+    public static function display(): string
+    {
+        return self::number();
     }
 
     public static function generalLink(): string

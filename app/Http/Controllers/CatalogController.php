@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -23,6 +24,7 @@ class CatalogController extends Controller
 
         return view('catalog.index', [
             'products' => $products,
+            'categories' => Category::labels(),
             'search' => $search,
             'category' => $category,
             'totalProducts' => Product::count(),

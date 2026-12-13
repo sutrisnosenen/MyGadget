@@ -60,7 +60,7 @@
                                         <img src="{{ asset($product->image) }}" alt="" class="table__thumb" loading="lazy">
                                         <div>
                                             <strong>{{ $product->name }}</strong>
-                                            <span>{{ $product->brand }} &middot; {{ $product->store_city }}</span>
+                                            <span>{{ $product->brand }}@if ($product->isIphone() && $product->iphone_condition) &middot; {{ $product->iphone_condition }}@endif</span>
                                         </div>
                                     </div>
                                 </td>

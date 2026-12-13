@@ -7,8 +7,8 @@ informasi HP, iPhone, dan laptop dari beberapa toko dalam satu website. Proyek i
 dibuat untuk memenuhi tugas mata kuliah pemrograman web.
 
 Fitur utama yang dapat langsung dicoba tanpa login adalah **katalog produk**, lengkap
-dengan pencarian, filter kategori, halaman detail, spesifikasi, informasi toko, dan
-tombol WhatsApp ke sales.
+dengan pencarian, filter kategori, halaman detail, spesifikasi, kondisi unit iPhone,
+dan tombol WhatsApp ke sales.
 
 ---
 
@@ -41,18 +41,24 @@ tombol WhatsApp ke sales.
 - **Filter kategori**: Semua Produk, Smartphone Android, iPhone, dan Laptop.
 - **Pencarian + filter dapat digabungkan** dan tetap tersimpan saat berpindah halaman.
 - **Halaman detail produk** dengan foto, harga, kategori, merek, deskripsi, spesifikasi
-  terstruktur, informasi toko, dan produk lain di kategori yang sama.
+  terstruktur, dan produk lain di kategori yang sama.
+- **Informasi khusus iPhone**: kondisi unit (New/Second), jenis unit (Inter/iBox), dan
+  battery health, ditampilkan sebagai badge di halaman detail.
 - **Tombol WhatsApp** pada setiap produk, berisi pesan otomatis nama produk dan harganya.
 - **Halaman Tentang Kami** dan **Kontak**.
-- **Tampilan responsif** untuk laptop, tablet, dan smartphone, termasuk menu navigasi mobile.
+- **Tampilan responsif** untuk laptop, tablet, dan smartphone. Menu navigasi mobile
+  berupa dropdown kecil di dekat tombol hamburger, lengkap dengan tautan Login Admin.
 
 ### Untuk pemilik/admin (login diperlukan)
 
-- Login khusus admin (pengunjung tidak perlu membuat akun).
+- Login khusus admin (pengunjung tidak perlu membuat akun, tidak ada registrasi publik).
+- **Dashboard** berisi jumlah produk, kategori, produk tersedia, dan produk habis.
 - Melihat daftar produk, mencari, dan memantau stok.
 - Menambah produk beserta foto, spesifikasi dinamis, dan status unggulan.
-- Mengedit produk, termasuk mengganti foto.
-- Menghapus produk dengan konfirmasi.
+- Mengedit produk, termasuk mengganti foto, harga, stok, dan data iPhone.
+- Menghapus produk dengan konfirmasi (foto unggahan ikut dihapus).
+- **Kelola kategori**: tambah, ubah nama, dan hapus kategori yang belum dipakai produk.
+- **Pengaturan WhatsApp**: mengganti nomor sales tanpa mengedit kode.
 - Perubahan langsung tampil di katalog publik.
 
 ---
@@ -124,6 +130,9 @@ mygadget/
 │   │   ├── CatalogController.php       # Katalog + pencarian + filter + detail
 │   │   ├── PageController.php          # Tentang & Kontak
 │   │   ├── Auth/LoginController.php    # Login admin
+│   │   ├── Admin/DashboardController.php # Ringkasan dashboard
+│   │   ├── Admin/CategoryController.php  # CRUD kategori
+│   │   ├── Admin/SettingController.php   # Pengaturan WhatsApp
 │   │   └── Admin/ProductController.php # CRUD produk
 │   ├── Models/Product.php              # Model + scope pencarian/filter
 │   └── Support/WhatsApp.php            # Pembuat tautan WhatsApp
@@ -148,6 +157,9 @@ mygadget/
 │   ├── catalog/show.blade.php
 │   ├── pages/                          # Tentang & Kontak
 │   ├── admin/products/                 # Daftar + form produk
+│   ├── admin/categories/               # Daftar + form kategori
+│   ├── admin/settings/                 # Pengaturan WhatsApp sales
+│   ├── admin/dashboard.blade.php       # Ringkasan admin
 │   └── auth/login.blade.php
 ├── routes/web.php                      # Semua rute publik dan admin
 ├── tests/Feature/                      # Pengujian katalog dan admin
@@ -215,7 +227,8 @@ Sesuaikan `DB_PASSWORD` dengan password MySQL di komputer masing-masing.
 php artisan migrate --seed
 ```
 
-Perintah ini membuat tabel `products`, akun admin demo, dan 6 produk contoh.
+Perintah ini membuat tabel `products`, `categories`, `settings`, akun admin demo, dan
+6 produk contoh (termasuk dua produk iPhone dengan data kondisi unit).
 Untuk mengulang dari awal (data lama dihapus):
 
 ```bash
@@ -251,7 +264,7 @@ Lalu buka `http://IP-KOMPUTER:8000` dari browser ponsel.
 
 | | |
 |---|---|
-| URL | `/admin/login` (atau klik **Masuk Admin** di footer) |
+| URL | `/admin/login` (dari menu hamburger **Login Admin** atau tautan **Masuk Admin** di footer) |
 | Email | `admin@mygadget.test` |
 | Password | `password` |
 
@@ -266,20 +279,25 @@ melihat katalog, mencari produk, membuka detail, maupun menghubungi sales.
 
 ## Konfigurasi Identitas dan WhatsApp
 
-Semua identitas aplikasi diatur di `.env` dan dibaca melalui `config/mygadget.php`:
+Nomor WhatsApp sales dapat diganti kapan saja dari panel admin:
+**Pengaturan → Nomor WhatsApp**. Nilainya disimpan di tabel `settings` dan langsung
+dipakai seluruh tombol WhatsApp tanpa mengubah kode atau mengatur ulang server.
+Format yang diterima: `08xx` atau `628xx`; nomor dinormalisasi otomatis menjadi `62...`.
+
+Identitas lain tetap diatur di `.env` dan dibaca melalui `config/mygadget.php`:
 
 ```env
-MYGADGET_WHATSAPP=6281234567890
+MYGADGET_WHATSAPP=6285185621387  # nilai cadangan bila pengaturan admin kosong
 MYGADGET_EMAIL=halo@mygadget.test
 MYGADGET_INSTAGRAM=mygadget.id
-MYGADGET_STORE="MyGadget Official Store"
-MYGADGET_STORE_CITY="Jakarta Selatan"
 MYGADGET_HOURS="Senin - Sabtu, 09.00 - 20.00 WIB"
 ```
 
-- Nomor WhatsApp ditulis dengan kode negara tanpa `+` (contoh `6281234567890`).
+- Nomor WhatsApp ditulis dengan kode negara tanpa `+` (contoh `6285185621387`).
   Awalan `0` otomatis diubah menjadi `62` oleh `app/Support/WhatsApp.php`.
-- Nomor, email, Instagram, dan lokasi di atas adalah **contoh/placeholder**, bukan data pribadi.
+- Nomor WhatsApp di atas adalah nomor sales MyGadget (`085185621387`); email dan Instagram masih berupa contoh.
+- MyGadget adalah katalog pribadi sales promoter, bukan website satu toko, sehingga
+  alamat toko tidak diminta pada produk dan tidak ditampilkan di halaman detail.
 - Setelah mengubah `.env`, bersihkan cache konfigurasi bila pernah menjalankannya:
 
 ```bash
@@ -300,27 +318,34 @@ Parameter diambil dari query string `?q=...` pada `CatalogController@index`.
 
 ### Filter kategori
 
-`Product::scopeOfCategory()` hanya menerapkan filter bila nilai `kategori` termasuk
-`android`, `iphone`, atau `laptop`. Nilai lain diabaikan sehingga katalog tetap tampil.
+`Product::scopeOfCategory()` hanya menerapkan filter bila nilai `kategori` terdaftar
+di tabel `categories`. Nilai lain diabaikan sehingga katalog tetap tampil. Filter dan
+kartu kategori di beranda dibaca dinamis dari tabel tersebut.
 
 ### Detail produk
 
 Rute `/katalog/{product}` memakai route model binding dan kolom `slug`, sehingga
 contohnya `/katalog/iphone-13-128gb`. Spesifikasi disimpan sebagai JSON pada kolom
-`specs` dan ditampilkan berurutan sebagai daftar label–nilai.
+`specs` dan ditampilkan berurutan sebagai daftar label–nilai. Untuk kategori iPhone,
+kolom `iphone_condition`, `iphone_unit`, dan `battery_health` ditampilkan sebagai badge;
+field ini tidak berlaku untuk Android dan laptop.
 
 ### WhatsApp
 
 `App\Support\WhatsApp` menyusun URL `https://wa.me/<nomor>?text=<pesan>`.
-Tombol produk memakai `Product::whatsappUrl()`; tombol umum memakai
+Nomor diambil dari pengaturan admin, lalu `config('mygadget.whatsapp')` sebagai
+cadangan. Tombol produk memakai `Product::whatsappUrl()`; tombol umum memakai
 `WhatsApp::generalLink()`.
 
 ### Admin
 
 Rute `/admin/*` dilindungi middleware `auth`. Pengunjung yang belum login diarahkan
-ke `/admin/login` (diatur di `bootstrap/app.php`). Foto unggahan disimpan di
-`public/images/uploads`, sedangkan foto contoh berada di `public/images/products`
-agar tidak ikut terhapus saat produk dihapus.
+ke `/admin/login` (diatur di `bootstrap/app.php`), dan setelah login diarahkan ke
+dashboard. Foto unggahan disimpan di `public/images/uploads`, sedangkan foto contoh
+berada di `public/images/products` agar tidak ikut terhapus saat produk dihapus.
+Kategori yang masih dipakai produk tidak dapat dihapus. Seluruh input divalidasi di
+controller, termasuk format gambar (JPG/PNG/WEBP, maksimal 2 MB) dan aturan
+Battery Health wajib untuk unit iPhone Second.
 
 ---
 
@@ -335,7 +360,9 @@ agar tidak ikut terhapus saat produk dihapus.
 | MacBook Air 13" M3 256GB | Laptop | Apple | Rp 16.499.000 |
 | Lenovo LOQ 15 RTX 4050 | Laptop | Lenovo | Rp 12.999.000 |
 
-Data berasal dari `database/seeders/ProductSeeder.php` dan mudah diubah. Foto disimpan
+Data iPhone contoh memakai kondisi New/iBox (iPhone 15 Pro Max) dan Second/iBox dengan
+battery health 88% (iPhone 13). Data berasal dari `database/seeders/ProductSeeder.php`
+dan mudah diubah. Foto disimpan
 lokal di `public/images/products/` sehingga katalog tetap tampil walau tanpa internet
 (font Google Fonts tetap memerlukan koneksi; bila offline, font fallback sistem dipakai).
 
@@ -347,7 +374,7 @@ lokal di `public/images/products/` sehingga katalog tetap tampil walau tanpa int
 php artisan test
 ```
 
-Hasil terakhir: **18 pengujian lulus (75 assertion)**.
+Hasil terakhir: **28 pengujian lulus (118 assertion)**.
 
 Cakupan pengujian:
 
@@ -355,12 +382,17 @@ Cakupan pengujian:
 - Semua produk tampil di katalog.
 - Pencarian berdasarkan nama dan merek.
 - Filter kategori dan kombinasi pencarian + filter.
-- Halaman detail menampilkan spesifikasi, toko, dan tautan WhatsApp.
+- Halaman detail menampilkan spesifikasi, informasi iPhone, dan tautan WhatsApp.
 - Produk yang tidak ada mengembalikan 404.
 - Halaman Tentang dan Kontak dapat dibuka.
-- Pengunjung diarahkan ke login saat membuka panel admin.
-- Login benar/salah.
+- Pengunjung diarahkan ke login saat membuka dashboard/panel admin.
+- Login benar/salah dan pengalihan ke dashboard.
+- Dashboard menampilkan ringkasan produk dan kategori.
 - Admin dapat menambah (termasuk spesifikasi + foto), mengubah, dan menghapus produk.
+- Field iPhone: unit Second wajib battery health, unit New boleh kosong, dan data iPhone
+  dibersihkan saat kategori diganti ke Android/laptop.
+- CRUD kategori, termasuk penolakan hapus kategori yang masih dipakai.
+- Pengaturan nomor WhatsApp tersimpan dan langsung dipakai tautan katalog.
 - Foto contoh tidak terhapus saat produk dihapus.
 
 Pengujian memakai SQLite in-memory (diatur di `phpunit.xml`), jadi tidak mengganggu
@@ -438,5 +470,5 @@ Aplikasi ini dibuat sebagai tugas individu mata kuliah pemrograman web.
 Ruang lingkupnya sengaja dibatasi pada katalog produk: tanpa pembayaran online,
 keranjang belanja, marketplace multi-penjual, atau langganan.
 
-Semua nomor kontak, email, dan lokasi pada aplikasi adalah placeholder yang aman
-untuk dipublikasikan dan dapat diganti oleh pemilik melalui file `.env`.
+Nomor WhatsApp sales sudah memakai nomor MyGadget, sedangkan email, Instagram, dan
+lokasi masih placeholder. Semuanya dapat diganti oleh pemilik melalui file `.env`.

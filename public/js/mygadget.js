@@ -15,6 +15,7 @@
         toggle.addEventListener('click', function () {
             const isOpen = nav.classList.toggle('is-open');
             toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            toggle.setAttribute('aria-label', isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
         });
 
         nav.querySelectorAll('a').forEach(function (link) {
@@ -32,6 +33,44 @@
                 closeNav();
             }
         });
+
+        // Panel hanya untuk tampilan kecil; tutup saat layar dilebarkan.
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 900) {
+                closeNav();
+            }
+        }, { passive: true });
+    }
+
+    /* Form produk: field iPhone hanya tampil untuk kategori iPhone */
+    const categorySelect = document.querySelector('[data-category-select]');
+    const iphoneFields = document.querySelector('[data-iphone-fields]');
+
+    if (categorySelect && iphoneFields) {
+        const conditionSelect = iphoneFields.querySelector('#iphone_condition');
+        const batteryInput = iphoneFields.querySelector('[data-battery-input]');
+
+        const syncIphoneFields = function () {
+            const isIphone = categorySelect.value === 'iphone';
+
+            iphoneFields.classList.toggle('is-hidden', !isIphone);
+
+            iphoneFields.querySelectorAll('[data-iphone-required]').forEach(function (field) {
+                field.required = isIphone;
+            });
+
+            if (batteryInput) {
+                batteryInput.required = isIphone && conditionSelect && conditionSelect.value === 'Second';
+            }
+        };
+
+        categorySelect.addEventListener('change', syncIphoneFields);
+
+        if (conditionSelect) {
+            conditionSelect.addEventListener('change', syncIphoneFields);
+        }
+
+        syncIphoneFields();
     }
 
     /* Bayangan header saat halaman digulir */
@@ -44,6 +83,34 @@
 
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
+    }
+
+    /* Bilah aksi detail produk: muncul saat harga terlewat, sembunyi di dekat footer */
+    const mobileBar = document.querySelector('.mobile-bar');
+    const priceBox = document.querySelector('.detail__price-box');
+    const footer = document.querySelector('.site-footer');
+
+    if (mobileBar) {
+        let footerInView = false;
+
+        const updateBar = function () {
+            const priceGone = priceBox
+                ? priceBox.getBoundingClientRect().bottom < 0
+                : window.scrollY > 260;
+
+            mobileBar.classList.toggle('is-visible', priceGone && !footerInView);
+        };
+
+        if (footer && 'IntersectionObserver' in window) {
+            new IntersectionObserver(function (entries) {
+                footerInView = entries[0].isIntersecting;
+                updateBar();
+            }, { threshold: 0 }).observe(footer);
+        }
+
+        updateBar();
+        window.addEventListener('scroll', updateBar, { passive: true });
+        window.addEventListener('resize', updateBar, { passive: true });
     }
 
     /* Form produk: tambah/hapus baris spesifikasi */
